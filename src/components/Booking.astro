@@ -1,6 +1,10 @@
+---
+import Arrow from './Arrow.astro';
+---
+
 <section id="foglalas" class="relative h-[330px] overflow-hidden lg:h-[420px]">
   <img
-    src="/images/bejarat.jpg"
+    src="/images/bejarat.webp"
     alt="A ház bejárata kőpillérrel és nagy ablakkal"
     width="2000"
     height="1500"
@@ -19,7 +23,7 @@
       class="inline-flex w-fit items-center gap-[15px] rounded-full bg-white px-[23px] py-[14px] text-[15px] font-semibold text-ink"
     >
       Szabad időpontok
-      <span aria-hidden="true" class="text-[17px] font-normal">↗</span>
+      <Arrow name="up-right" />
     </p>
   </div>
 </section>

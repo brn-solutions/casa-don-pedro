@@ -1,30 +1,31 @@
 ---
+import Arrow from './Arrow.astro';
 import SearchBar from './SearchBar.astro';
 
 const slides = [
   {
-    src: '/images/hero-haz.jpg',
+    src: '/images/hero-haz.webp',
     label: '01   /   04      A ház',
     alt: 'A Casa Don Pedro fehér háza Eger mellett, lépcsővel és kerttel',
     position: 'object-[82%_center] lg:object-center',
   },
   {
-    src: '/images/hero-terasz.jpg',
+    src: '/images/hero-terasz.webp',
     label: '02   /   04      Tetőterasz',
-    alt: 'Tetőterasz jakuzzival naplementekor, kilátással a városra',
-    position: 'object-[center_40%]',
+    alt: 'Tetőjakuzzi naplementekor, kilátással a városra',
+    position: 'object-[center_42%] lg:object-[center_50%]',
   },
   {
-    src: '/images/hero-enterior.jpg',
+    src: '/images/hero-enterior.webp',
     label: '03   /   04      Enteriőr',
     alt: 'Nappali a panorámaablaknál, naplementével Eger felett',
     position: 'object-[center_58%]',
   },
   {
-    src: '/images/konyha.jpg',
+    src: '/images/konyha.webp',
     label: '04   /   04      Konyha',
     alt: 'Konyhai részlet mintás függőlámpákkal és poharakkal',
-    position: 'object-[center_28%]',
+    position: 'object-[center_48%]',
   },
 ];
 ---
@@ -78,11 +79,11 @@ const slides = [
       class="absolute bottom-[27px] left-[22px] flex items-center gap-3.5 rounded-full bg-[#23352E]/78 px-3.5 py-[9px] text-white lg:bottom-auto lg:left-auto lg:right-[150px] lg:top-[473px]"
     >
       <p data-hero-label class="whitespace-pre text-[14px]">01   /   04      A ház</p>
-      <button type="button" data-hero-prev class="text-[21px] leading-none" aria-label="Előző kép">
-        ←
+      <button type="button" data-hero-prev class="inline-flex" aria-label="Előző kép">
+        <Arrow name="left" />
       </button>
-      <button type="button" data-hero-next class="text-[21px] leading-none" aria-label="Következő kép">
-        →
+      <button type="button" data-hero-next class="inline-flex" aria-label="Következő kép">
+        <Arrow name="right" />
       </button>
     </div>
 
@@ -120,7 +121,7 @@ const slides = [
     const start = () => {
       stop();
       if (reduce) return;
-      timer = window.setInterval(() => show(index + 1), 3000);
+      timer = window.setInterval(() => show(index + 1), 5000);
     };
 
     root.querySelector('[data-hero-prev]')?.addEventListener('click', () => {

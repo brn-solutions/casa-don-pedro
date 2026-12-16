@@ -1,0 +1,52 @@
+---
+interface Props {
+  name: 'left' | 'right' | 'up-right' | 'chevron';
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+const glyphs = {
+  left: {
+    viewBox: '0 0 14.699 15.4731',
+    width: 14.699,
+    height: 15.4731,
+    transform: 'translate(-0.8408 -6.0703)',
+    d: 'M15.54 14.658h-12.095l6.091 5.732-1.138 1.153-7.557-7.285v-.923l7.557-7.265 1.112 1.133-6.131 5.794h12.161z',
+  },
+  right: {
+    viewBox: '0 0 14.699 15.4731',
+    width: 14.699,
+    height: 15.4731,
+    transform: 'translate(-0.8408 -6.0703)',
+    d: 'M.841 14.658v-1.661h12.156l-6.132-5.794 1.113-1.133 7.562 7.265v.923l-7.562 7.285-1.134-1.153 6.091-5.732z',
+  },
+  'up-right': {
+    viewBox: '0 0 9.3342 9.3467',
+    width: 9.3342,
+    height: 9.3467,
+    transform: 'translate(-0.6807 -6.4954)',
+    d: 'M1.751 15.759l-.95-.95 7.052-7.039h-7.172v-1.275h8.786l.548.527v8.82h-1.278v-7.068z',
+  },
+  chevron: {
+    viewBox: '0 0 13.2021 7.8031',
+    width: 13.2021,
+    height: 7.8031,
+    transform: 'translate(0.601 0.601)',
+    d: 'M.601-.601l6 6-.601.601-.601-.601 6-6 1.202 1.202-6.601 6.601-6.601-6.601z',
+  },
+} as const;
+
+const glyph = glyphs[name];
+---
+
+<svg
+  viewBox={glyph.viewBox}
+  width={glyph.width}
+  height={glyph.height}
+  class:list={['shrink-0', className]}
+  fill="currentColor"
+  aria-hidden="true"
+>
+  <path transform={glyph.transform} d={glyph.d}></path>
+</svg>

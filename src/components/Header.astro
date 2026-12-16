@@ -1,4 +1,6 @@
 ---
+import Arrow from './Arrow.astro';
+
 const links = [
   { href: '#a-haz', label: 'A ház' },
   { href: '#wellness', label: 'Wellness' },
@@ -9,32 +11,19 @@ const links = [
 
 <header id="top" class="bg-cream">
   <div
-    class="mx-auto flex w-full max-w-[1440px] flex-col gap-3.5 px-5 pb-3 pt-3.5 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-10 lg:py-[19px] xl:px-[76px]"
+    class="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-5 py-3.5 lg:px-10 lg:py-[19px] xl:px-[76px]"
   >
-    <div class="flex items-center justify-between gap-3">
-      <a href="#top" class="flex flex-col items-center gap-0.5">
-        <span class="font-serif text-[26px] font-medium leading-[1.02] text-ink lg:text-[32px]">
-          Casa Don Pedro
-        </span>
-        <span class="whitespace-pre text-[10px] leading-none text-bronze">E G E R</span>
-      </a>
+    <a href="#top" class="flex flex-col items-center gap-0.5">
+      <span class="font-serif text-[26px] font-medium leading-[1.02] text-ink lg:text-[32px]">
+        Casa Don Pedro
+      </span>
+      <span class="whitespace-pre text-[10px] leading-none text-bronze">E G E R</span>
+    </a>
 
-      <div class="flex items-center gap-3 lg:hidden">
-        <p class="whitespace-pre text-[12px] text-ink">HU   /   EN</p>
-        <a
-          href="#foglalas"
-          class="inline-flex items-center gap-[7px] rounded-full bg-ink px-3 py-2.5 text-[13px] font-semibold text-white"
-        >
-          Foglalás
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
-
-    <nav aria-label="Főmenü" class="flex justify-between gap-3 lg:gap-6 xl:gap-8">
+    <nav aria-label="Főmenü" class="hidden items-center gap-6 lg:flex xl:gap-8">
       {
         links.map((link) => (
-          <a href={link.href} class="text-[13px] text-ink hover:text-bronze lg:text-[15px]">
+          <a href={link.href} class="text-[15px] text-ink hover:text-bronze">
             {link.label}
           </a>
         ))
@@ -45,11 +34,127 @@ const links = [
       <p class="whitespace-pre text-[13px] text-ink">HU   /   EN</p>
       <a
         href="#foglalas"
-        class="inline-flex items-center gap-[15px] rounded-full bg-ink px-[23px] py-[14px] text-[15px] font-semibold text-white hover:bg-[#1b2933]"
+        class="inline-flex h-[50px] items-center gap-[15px] rounded-full bg-ink px-[23px] text-[15px] font-semibold leading-none text-white hover:bg-[#1b2933]"
       >
         Foglalás
-        <span aria-hidden="true" class="text-[17px] font-normal">↗</span>
+        <Arrow name="up-right" />
       </a>
+    </div>
+
+    <div class="flex items-center gap-1.5 lg:hidden">
+      <a
+        href="#foglalas"
+        class="inline-flex items-center gap-[7px] rounded-full bg-ink px-3 py-2.5 text-[13px] font-semibold text-white"
+      >
+        Foglalás
+        <Arrow name="up-right" />
+      </a>
+      <button
+        type="button"
+        data-menu-open
+        class="inline-flex h-11 w-11 items-center justify-center text-ink"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Menü megnyitása"
+      >
+        <svg viewBox="0 0 22 16" class="h-4 w-[22px]" fill="none" aria-hidden="true">
+          <path d="M1 1.5h20M1 8h20M1 14.5h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
+
+<div
+  id="mobile-menu"
+  data-mobile-menu
+  hidden
+  class="fixed inset-0 z-50 flex flex-col bg-cream lg:hidden"
+>
+  <div class="flex items-center justify-between px-5 py-3.5">
+    <a href="#top" class="flex flex-col items-center gap-0.5" data-menu-link>
+      <span class="font-serif text-[26px] font-medium leading-[1.02] text-ink">Casa Don Pedro</span>
+      <span class="whitespace-pre text-[10px] leading-none text-bronze">E G E R</span>
+    </a>
+    <button
+      type="button"
+      data-menu-close
+      class="inline-flex h-11 w-11 items-center justify-center text-ink"
+      aria-label="Menü bezárása"
+    >
+      <svg viewBox="0 0 18 18" class="h-[18px] w-[18px]" fill="none" aria-hidden="true">
+        <path d="M1.5 1.5l15 15M16.5 1.5l-15 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <nav aria-label="Mobil menü" class="flex flex-1 flex-col px-8 pb-10 pt-[69px]">
+    <div class="flex flex-col gap-4">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            data-menu-link
+            class="font-serif text-[40px] font-medium leading-[1.05] text-ink"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <a
+      href="#foglalas"
+      data-menu-link
+      class="mt-10 inline-flex w-fit items-center gap-[15px] rounded-full bg-ink px-[23px] py-4 text-[15px] font-semibold leading-none text-white"
+    >
+      Foglalás
+      <Arrow name="up-right" />
+    </a>
+
+    <p class="mt-8 whitespace-pre text-[13px] text-ink" aria-label="Nyelv">HU   /   EN</p>
+  </nav>
+</div>
+
+<script>
+  const menu = document.querySelector('[data-mobile-menu]');
+  const openButton = document.querySelector('[data-menu-open]');
+  const closeButton = document.querySelector('[data-menu-close]');
+
+  if (
+    menu instanceof HTMLElement &&
+    openButton instanceof HTMLButtonElement &&
+    closeButton instanceof HTMLButtonElement
+  ) {
+    const setOpen = (open) => {
+      menu.hidden = !open;
+      openButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    openButton.addEventListener('click', () => {
+      setOpen(true);
+      closeButton.focus();
+    });
+
+    closeButton.addEventListener('click', () => {
+      setOpen(false);
+      openButton.focus();
+    });
+
+    menu.querySelectorAll('[data-menu-link]').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        openButton.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

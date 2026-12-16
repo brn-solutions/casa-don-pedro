@@ -1,4 +1,6 @@
 ---
+import Arrow from './Arrow.astro';
+
 interface Props {
   variant: 'overlay' | 'stack';
 }
@@ -25,9 +27,7 @@ const valueClass =
       <span class="text-[10px] font-semibold tracking-[1.8px] text-label">ÉRKEZÉS</span>
       <span class:list={['flex items-center gap-2.5', valueClass]}>
         Dátum kiválasztása
-        <svg width="12" height="6" viewBox="0 0 12 6" fill="none" aria-hidden="true">
-          <path d="M1 1l5 4 5-4" stroke="currentColor" stroke-width="1.2"></path>
-        </svg>
+        <Arrow name="chevron" />
       </span>
     </div>
     <span class="h-11 w-px shrink-0 bg-line"></span>
@@ -35,9 +35,7 @@ const valueClass =
       <span class="text-[10px] font-semibold tracking-[1.8px] text-label">TÁVOZÁS</span>
       <span class:list={['flex items-center gap-2.5', valueClass]}>
         Dátum kiválasztása
-        <svg width="12" height="6" viewBox="0 0 12 6" fill="none" aria-hidden="true">
-          <path d="M1 1l5 4 5-4" stroke="currentColor" stroke-width="1.2"></path>
-        </svg>
+        <Arrow name="chevron" />
       </span>
     </div>
   </div>
@@ -49,9 +47,7 @@ const valueClass =
     <span class="text-[10px] font-semibold tracking-[1.8px] text-label">VENDÉGEK</span>
     <span class:list={['flex items-center gap-2.5', valueClass]}>
       2 felnőtt
-      <svg width="12" height="6" viewBox="0 0 12 6" fill="none" aria-hidden="true">
-        <path d="M1 1l5 4 5-4" stroke="currentColor" stroke-width="1.2"></path>
-      </svg>
+      <Arrow name="chevron" />
     </span>
   </div>
 
@@ -66,6 +62,7 @@ const valueClass =
         : 'flex h-12 items-center justify-center rounded-[3px] text-[17px]',
     ]}
   >
-    Szabad időpontok   →
+    <span class="whitespace-pre">Szabad időpontok   </span>
+    <Arrow name="right" class="h-[12.53px] w-[11.9px]" />
   </div>
 </div>
