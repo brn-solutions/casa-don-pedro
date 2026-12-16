@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+
+const places = [
+  {
+    id: 'belvaros',
+    icon: 'landmark' as const,
+    title: 'A történelmi belváros',
+    text: 'Kávé a Dobó téren, séta a kis utcákban, majd irány az egri vár.',
+  },
+  {
+    id: 'eged',
+    icon: 'mountain' as const,
+    title: 'Az Eged-hegy ösvényei',
+    text: 'Induljatok túrázni az Eged-hegyre, vagy sétáljatok egyet a Felsőtárkányi-tó partján.',
+  },
+  {
+    id: 'borvidek',
+    icon: 'wine' as const,
+    title: 'Borvidék és pincék',
+    text: 'Tervezzetek egy délutánt az egri borok köré. A kóstolóra egyeztessetek időpontot a választott pincénél.',
+  },
+  {
+    id: 'termal',
+    icon: 'waves' as const,
+    title: 'Egri termálfürdők',
+    text: 'Egy délelőtt a termálvízben, utána ebéd a belvárosban.',
+  },
+];
+---
+
+<section id="eger" class="bg-cream">
+  <div class="mx-auto w-full max-w-[1440px] px-5 py-10 lg:p-[76px]">
+    <p class="text-[12px] font-semibold tracking-[2px] text-bronze">EGER ÉS KÖRNYÉKE</p>
+    <h2 class="mt-[17px] font-serif text-[44px] font-medium leading-[1.02] text-ink lg:mt-[23px] lg:text-[57px]">
+      Eger, tíz percre tőletek
+    </h2>
+
+    <div class="mt-[18px] flex flex-col gap-[18px] lg:mt-[23px] lg:flex-row lg:items-center lg:gap-14">
+      <div class="relative h-[236px] w-full shrink-0 overflow-hidden lg:h-[335px] lg:w-[508px]">
+        <img
+          src="/images/bazilika.jpg"
+          alt="Az egri bazilika tornyai a háztetők fölött"
+          width="933"
+          height="1400"
+          class="h-full w-full object-cover object-[center_32%]"
+          decoding="async"
+        />
+        <div class="absolute inset-0 bg-[#796E58]/65 mix-blend-color"></div>
+        <div class="absolute inset-0 bg-[#23362B]/15"></div>
+      </div>
+
+      <div class="flex min-w-0 flex-1 flex-col gap-[19px]">
+        {
+          places.map((place) => (
+            <div id={place.id} class="border-t border-line-soft pt-[19px] first:border-t">
+              <div class="flex gap-[19px]">
+                <Icon name={place.icon} class="mt-1 size-[23px] shrink-0 text-bronze" />
+                <div class="flex min-w-0 flex-col gap-[5px]">
+                  <h3 class="font-serif text-[29px] font-medium leading-[1.02] text-ink">{place.title}</h3>
+                  <p class="text-[16px] leading-[1.53] text-muted">{place.text}</p>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

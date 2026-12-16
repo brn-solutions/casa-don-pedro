@@ -1,0 +1,55 @@
+---
+const details = [
+  {
+    title: 'Saját tetőterasz',
+    text: 'A nap utolsó sugaraihoz csak pár lépést kell tennetek.',
+  },
+  {
+    title: 'Meleg víz',
+    text: 'A vacsora után még vár benneteket a jakuzzi.',
+  },
+  {
+    title: 'Egri fények',
+    text: 'Sötétedéskor a város fényei adják a hátteret.',
+  },
+];
+---
+
+<section id="wellness" class="bg-cream">
+  <div
+    class="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 py-9 lg:gap-7 lg:px-[76px] lg:pb-[68px] lg:pt-[70px]"
+  >
+    <div class="flex flex-col lg:h-[540px] lg:flex-row">
+      <img
+        src="/images/wellness.jpg"
+        alt="Jakuzzi a tetőteraszon naplementekor, kilátással Egerre"
+        width="810"
+        height="1080"
+        class="h-[285px] w-full object-cover object-[center_38%] lg:h-full lg:w-[58.85%]"
+        decoding="async"
+      />
+      <div class="flex flex-col justify-center gap-[13px] bg-paper px-[22px] py-[22px] lg:h-full lg:flex-1 lg:gap-[18px] lg:px-[50px] lg:py-10">
+        <p class="text-[12px] font-semibold tracking-[2px] text-bronze">A TETŐTERASZ</p>
+        <h2 class="display-wellness font-serif font-medium text-ink">
+          Wellness<br />a felhők felett
+        </h2>
+        <p class="text-[16px] leading-[1.5] text-muted lg:text-[18px]">
+          Egy belvárosi vacsora után érdemes még felmenni a tetőre. Merüljetek el a jakuzzi meleg vizében, és nézzétek, ahogy kigyúlnak alattatok Eger fényei. A terasz és a jakuzzi csak a tietek.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid gap-5 lg:grid-cols-3 lg:gap-[42px]">
+      {
+        details.map((detail) => (
+          <div class="flex flex-col gap-2">
+            <h3 class="font-serif text-[29px] font-medium leading-[1.02] text-ink lg:text-[32px]">
+              {detail.title}
+            </h3>
+            <p class="text-[16px] leading-[1.53] text-muted">{detail.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

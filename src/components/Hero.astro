@@ -1,0 +1,142 @@
+---
+import SearchBar from './SearchBar.astro';
+
+const slides = [
+  {
+    src: '/images/hero-haz.jpg',
+    label: '01   /   04      A ház',
+    alt: 'A Casa Don Pedro fehér háza Eger mellett, lépcsővel és kerttel',
+    position: 'object-[82%_center] lg:object-center',
+  },
+  {
+    src: '/images/hero-terasz.jpg',
+    label: '02   /   04      Tetőterasz',
+    alt: 'Tetőterasz jakuzzival naplementekor, kilátással a városra',
+    position: 'object-[center_40%]',
+  },
+  {
+    src: '/images/hero-enterior.jpg',
+    label: '03   /   04      Enteriőr',
+    alt: 'Nappali a panorámaablaknál, naplementével Eger felett',
+    position: 'object-[center_58%]',
+  },
+  {
+    src: '/images/konyha.jpg',
+    label: '04   /   04      Konyha',
+    alt: 'Konyhai részlet mintás függőlámpákkal és poharakkal',
+    position: 'object-[center_28%]',
+  },
+];
+---
+
+<section
+  data-hero
+  class="relative h-[466px] overflow-hidden lg:h-[698px]"
+  aria-roledescription="vetítés"
+  aria-label="A ház képei"
+>
+  {
+    slides.map((slide, index) => (
+      <img
+        src={slide.src}
+        alt={slide.alt}
+        data-hero-slide
+        data-label={slide.label}
+        width="1945"
+        height="809"
+        class:list={[
+          'absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out',
+          slide.position,
+          index === 0 ? 'opacity-100' : 'opacity-0',
+        ]}
+        aria-hidden={index === 0 ? 'false' : 'true'}
+        fetchpriority={index === 0 ? 'high' : 'auto'}
+        decoding={index === 0 ? 'sync' : 'async'}
+      />
+    ))
+  }
+
+  <div class="hero-shade pointer-events-none absolute inset-0"></div>
+
+  <div class="relative mx-auto h-full max-w-[1440px]">
+    <div class="absolute left-[22px] top-9 w-[min(346px,calc(100%-44px))] lg:left-[76px] lg:top-[108px] lg:w-[560px]">
+      <p class="whitespace-pre text-[12px] font-semibold tracking-[3px] text-ivory">
+        PRIVÁT PIHENŐHELY   /   EGER
+      </p>
+      <h1
+        class="mt-3.5 font-serif text-[66px] font-medium leading-[0.96] text-white lg:mt-2.5 lg:text-[100px]"
+      >
+        <span class="block">Eger új</span>
+        <span class="block italic text-peach">ékszerdoboza</span>
+      </h1>
+      <p class="mt-3.5 max-w-[306px] text-[16px] leading-[1.5] text-white lg:mt-2.5 lg:max-w-[475px] lg:text-[19px]">
+        Saját tetőterasz jakuzzival, reggel egri panoráma a párnák közül. Az Eged-hegy lábánál várunk benneteket.
+      </p>
+    </div>
+
+    <div
+      class="absolute bottom-[27px] left-[22px] flex items-center gap-3.5 rounded-full bg-[#23352E]/78 px-3.5 py-[9px] text-white lg:bottom-auto lg:left-auto lg:right-[150px] lg:top-[473px]"
+    >
+      <p data-hero-label class="whitespace-pre text-[14px]">01   /   04      A ház</p>
+      <button type="button" data-hero-prev class="text-[21px] leading-none" aria-label="Előző kép">
+        ←
+      </button>
+      <button type="button" data-hero-next class="text-[21px] leading-none" aria-label="Következő kép">
+        →
+      </button>
+    </div>
+
+    <div class="absolute bottom-[45px] left-[76px] right-[76px] hidden lg:block">
+      <SearchBar variant="overlay" />
+    </div>
+  </div>
+</section>
+
+<div class="lg:hidden">
+  <SearchBar variant="stack" />
+</div>
+
+<script>
+  const root = document.querySelector('[data-hero]');
+  if (root instanceof HTMLElement) {
+    const slides = [...root.querySelectorAll('[data-hero-slide]')];
+    const label = root.querySelector('[data-hero-label]');
+    const labels = slides.map((slide) => slide.getAttribute('data-label') ?? '');
+    let index = 0;
+    let timer = 0;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const show = (next) => {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === index;
+        slide.classList.toggle('opacity-0', !active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      if (label) label.textContent = labels[index] ?? '';
+    };
+
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (reduce) return;
+      timer = window.setInterval(() => show(index + 1), 3000);
+    };
+
+    root.querySelector('[data-hero-prev]')?.addEventListener('click', () => {
+      show(index - 1);
+      start();
+    });
+    root.querySelector('[data-hero-next]')?.addEventListener('click', () => {
+      show(index + 1);
+      start();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    start();
+  }
+</script>

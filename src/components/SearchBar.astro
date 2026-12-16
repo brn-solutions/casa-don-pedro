@@ -1,0 +1,71 @@
+---
+interface Props {
+  variant: 'overlay' | 'stack';
+}
+
+const { variant } = Astro.props;
+const valueClass =
+  variant === 'overlay'
+    ? 'text-[19px]'
+    : 'text-[15px]';
+---
+
+<div
+  class:list={[
+    'bg-cream text-ink',
+    variant === 'overlay'
+      ? 'flex h-[100px] items-center gap-6 rounded-[5px] py-[14px] pl-8 pr-4'
+      : 'flex flex-col gap-4 px-5 py-[22px]',
+  ]}
+  role="group"
+  aria-label="Szálláskereső"
+>
+  <div class:list={[variant === 'overlay' ? 'contents' : 'flex min-w-0 items-center gap-3']}>
+    <div class:list={['flex min-w-0 flex-1 flex-col gap-1.5', variant === 'overlay' && 'flex-1']}>
+      <span class="text-[10px] font-semibold tracking-[1.8px] text-label">ÉRKEZÉS</span>
+      <span class:list={['flex items-center gap-2.5', valueClass]}>
+        Dátum kiválasztása
+        <svg width="12" height="6" viewBox="0 0 12 6" fill="none" aria-hidden="true">
+          <path d="M1 1l5 4 5-4" stroke="currentColor" stroke-width="1.2"></path>
+        </svg>
+      </span>
+    </div>
+    <span class="h-11 w-px shrink-0 bg-line"></span>
+    <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+      <span class="text-[10px] font-semibold tracking-[1.8px] text-label">TÁVOZÁS</span>
+      <span class:list={['flex items-center gap-2.5', valueClass]}>
+        Dátum kiválasztása
+        <svg width="12" height="6" viewBox="0 0 12 6" fill="none" aria-hidden="true">
+          <path d="M1 1l5 4 5-4" stroke="currentColor" stroke-width="1.2"></path>
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  {variant === 'stack' && <span class="h-px w-full bg-line"></span>}
+  {variant === 'overlay' && <span class="h-11 w-px shrink-0 bg-line"></span>}
+
+  <div class:list={['flex min-w-0 flex-col gap-1.5', variant === 'overlay' && 'flex-1']}>
+    <span class="text-[10px] font-semibold tracking-[1.8px] text-label">VENDÉGEK</span>
+    <span class:list={['flex items-center gap-2.5', valueClass]}>
+      2 felnőtt
+      <svg width="12" height="6" viewBox="0 0 12 6" fill="none" aria-hidden="true">
+        <path d="M1 1l5 4 5-4" stroke="currentColor" stroke-width="1.2"></path>
+      </svg>
+    </span>
+  </div>
+
+  {variant === 'stack' && <span class="h-px w-full bg-line"></span>}
+  {variant === 'overlay' && <span class="h-11 w-px shrink-0 bg-line"></span>}
+
+  <div
+    class:list={[
+      'whitespace-pre bg-ink font-medium text-white',
+      variant === 'overlay'
+        ? 'flex h-16 shrink-0 items-center rounded-[3px] px-8 text-[17px]'
+        : 'flex h-12 items-center justify-center rounded-[3px] text-[17px]',
+    ]}
+  >
+    Szabad időpontok   →
+  </div>
+</div>

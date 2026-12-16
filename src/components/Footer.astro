@@ -1,0 +1,77 @@
+---
+const houseLinks = [
+  { label: 'Tetőterasz', href: '#wellness' },
+  { label: 'Szobák és felszereltség', href: '#a-haz' },
+  { label: 'Galéria', href: '#galeria' },
+  { label: 'Házirend', href: '' },
+];
+
+const areaLinks = [
+  { label: 'Eger belváros', href: '#belvaros' },
+  { label: 'Eged-hegy túrák', href: '#eged' },
+  { label: 'Borvidék', href: '#borvidek' },
+  { label: 'Egri termálfürdők', href: '#termal' },
+];
+---
+
+<footer class="bg-cream">
+  <div class="mx-auto w-full max-w-[1440px] px-5 pb-6 pt-[34px] lg:px-[88px] lg:pb-[42px] lg:pt-[70px]">
+    <div class="flex flex-col gap-[22px] lg:grid lg:grid-cols-[496fr_273fr_273fr_220fr] lg:gap-0">
+      <div class="flex max-w-[326px] flex-col gap-2.5 lg:gap-5">
+        <p class="font-serif text-[20px] font-semibold text-footer">Casa Don Pedro</p>
+        <p class="text-[15px] leading-[1.55] text-footer-muted">
+          Egész házas szállás az Eged-hegy lábánál, Eger szélén. Tetőterasz jakuzzival, 360 fokos panorámával.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 lg:contents">
+        <div class="flex flex-col gap-2.5">
+          <p class="text-[13px] font-bold tracking-[1.6px] text-footer-label">A HÁZ</p>
+          <ul class="flex flex-col gap-[7px] pt-2.5">
+            {
+              houseLinks.map((link) => (
+                <li>
+                  {link.href ? (
+                    <a href={link.href} class="text-[15px] text-footer hover:text-bronze">
+                      {link.label}
+                    </a>
+                  ) : (
+                    <span class="text-[15px] text-footer">{link.label}</span>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <p class="text-[13px] font-bold tracking-[1.6px] text-footer-label">KÖRNYÉK</p>
+          <ul class="flex flex-col gap-[7px] pt-2.5">
+            {
+              areaLinks.map((link) => (
+                <li>
+                  <a href={link.href} class="text-[15px] text-footer hover:text-bronze">{link.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <p class="text-[13px] font-bold tracking-[1.6px] text-footer-label">KAPCSOLAT</p>
+        <div class="flex flex-col gap-[7px] pt-2.5 text-[15px] text-footer">
+          <p class="whitespace-pre">[cím, Eger]   [telefon]</p>
+          <p>[e-mail]</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-[25px] flex flex-col gap-[15px] lg:mt-12 lg:gap-6">
+      <div class="h-px w-full bg-line-footer"></div>
+      <div class="flex flex-col gap-[7px] text-[13px] text-legal lg:flex-row lg:justify-between">
+        <p>© 2026 Casa Don Pedro, Eger</p>
+        <p>NTAK regisztrációs szám: [—]</p>
+      </div>
+    </div>
+  </div>
+</footer>

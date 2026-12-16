@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
+  --font-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --color-cream: #fbf8f3;
+  --color-paper: #f3ece2;
+  --color-ink: #243541;
+  --color-bronze: #9a613b;
+  --color-label: #805a3f;
+  --color-muted: #504f4b;
+  --color-peach: #f4d5b3;
+  --color-ivory: #fff5e6;
+  --color-sand: #f5d4b3;
+  --color-line: #ddd5ca;
+  --color-line-soft: #dad0c3;
+  --color-line-footer: #ddd6cc;
+  --color-footer: #34444d;
+  --color-footer-muted: #687074;
+  --color-footer-label: #857f76;
+  --color-legal: #7c7974;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 3px;
+}
+
+.display-wellness {
+  font-size: 45px;
+  line-height: 0.98;
+}
+
+@media (min-width: 1024px) {
+  .display-wellness {
+    font-size: 56px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .display-wellness {
+    font-size: 67px;
+  }
+}
+
+.hero-shade {
+  background: linear-gradient(90deg, #17251fe3 0%, #17251fa8 55%, #17251f50 100%);
+}
+
+.booking-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(17, 12, 11, 0.9) 0%,
+    rgba(17, 12, 11, 0.62) 34%,
+    rgba(17, 12, 11, 0.18) 62%,
+    rgba(17, 12, 11, 0.08) 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .hero-shade {
+    background: linear-gradient(90deg, #182721cc 0%, #18272188 33%, #18272100 72%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-hero-slide] {
+    transition: none !important;
+  }
+}

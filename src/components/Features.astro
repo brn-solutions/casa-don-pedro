@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+
+const items = [
+  { icon: 'waves' as const, label: 'Privát tetőjakuzzi' },
+  { icon: 'sunrise' as const, label: 'Az egész ház a tiétek' },
+  { icon: 'mountain' as const, label: 'Kilátás Egerre' },
+  { icon: 'mountain' as const, label: 'Belváros 10 percre' },
+];
+---
+
+<section class="bg-white" aria-label="A ház jellemzői">
+  <ul
+    class="mx-auto grid w-full max-w-[1440px] grid-cols-2 gap-x-1.5 gap-y-4 px-5 py-[19px] lg:flex lg:justify-between lg:px-[76px] lg:py-6"
+  >
+    {
+      items.map((item) => (
+        <li class="flex min-w-0 items-center gap-[7px] lg:gap-[13px]">
+          <Icon name={item.icon} class="size-6 shrink-0 text-bronze" />
+          <span class="text-[13px] font-medium leading-tight text-ink lg:text-[16px]">{item.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Casa Don Pedro — Eger',
+  description = 'Saját tetőterasz jakuzzival, reggel egri panoráma a párnák közül. Egész házas szállás az Eged-hegy lábánál.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a
+      href="#tartalom"
+      class="absolute left-4 top-4 -translate-y-24 bg-ink px-4 py-2 text-sm text-white focus:translate-y-0"
+    >
+      Ugrás a tartalomhoz
+    </a>
+    <slot />
+  </body>
+</html>
