@@ -4,85 +4,177 @@ const copy = {
   title: 'Tölgy, kő és fény',
   text: 'A nagy ablakokon át beárad a fény. A hálóból már a párnák közül is ráláttok Egerre. Hozzatok vissza két kávét az ágyba – a reggeli séta ráér.',
 };
+
+const photos = {
+  window: {
+    src: '/images/nappali-ablak.webp',
+    width: 1440,
+    height: 1080,
+    label: 'NAPPALI',
+    title: 'Ablak a fákra',
+    alt: 'Nappali sarok a panorámaablaknál, naplementével',
+  },
+  dining: {
+    src: '/images/reggeli-sziget.webp',
+    width: 2000,
+    height: 1500,
+    label: 'ÉTKEZŐ',
+    title: 'Reggeli a konyhaszigetnél',
+    alt: 'Étkező és konyhasziget a nappali mellett',
+  },
+  kitchen: {
+    src: '/images/konyha-feny.webp',
+    width: 810,
+    height: 1080,
+    label: 'KONYHA',
+    title: 'Fény a kőpulton',
+    alt: 'Mintás függőlámpák a konyhapult felett',
+    crop: 'object-[center_36%]',
+  },
+  view: {
+    src: '/images/hero-enterior.webp',
+    width: 3000,
+    height: 2250,
+    label: 'PANORÁMA',
+    title: 'Naplemente a kanapéról',
+    alt: 'Ülősarok kilátással Egerre naplementekor',
+  },
+  bath: {
+    src: '/images/furdo-tolgy.webp',
+    width: 1350,
+    height: 1800,
+    label: 'FÜRDŐSZOBA',
+    title: 'Tölgy a tükör alatt',
+    alt: 'Világos fürdőszoba tölgy mosdószekrénnyel',
+  },
+  shower: {
+    src: '/images/zuhany-ko.webp',
+    width: 1350,
+    height: 1800,
+    label: 'ZUHANY',
+    title: 'Mezítláb a kőburkolaton',
+    alt: 'Esőztető zuhany kőburkolattal',
+  },
+  detail: {
+    src: '/images/mosdo-reszlet.webp',
+    width: 1350,
+    height: 1800,
+    label: 'BEKÉSZÍTÉS',
+    title: 'Apróságok a mosdó mellett',
+    alt: 'Kozmetikumok és apróságok a mosdó mellett',
+  },
+};
+
+const rows = [
+  {
+    columns: 'lg:grid-cols-[786fr_478fr]',
+    photos: [
+      { ...photos.window, frame: 'h-[415px]' },
+      { ...photos.dining, frame: 'h-[415px]' },
+    ],
+  },
+  {
+    columns: 'lg:grid-cols-[480fr_784fr]',
+    photos: [
+      { ...photos.kitchen, frame: 'h-[245px]' },
+      { ...photos.view, frame: 'h-[245px]' },
+    ],
+  },
+  {
+    columns: 'lg:grid-cols-[548fr_320fr_372fr]',
+    photos: [
+      { ...photos.bath, frame: 'h-[295px]' },
+      { ...photos.shower, frame: 'h-[295px]' },
+      { ...photos.detail, frame: 'h-[295px]' },
+    ],
+  },
+];
 ---
 
 <section id="a-haz" class="bg-paper">
-  <div id="galeria" class="mx-auto w-full max-w-[1440px] px-5 py-9 lg:px-[76px] lg:py-[74px]">
-    <div class="flex flex-col gap-2 lg:hidden">
-      <div class="flex flex-col gap-3 pb-3.5">
+  <div id="galeria" class="mx-auto flex w-full max-w-[1440px] flex-col gap-[22px] px-5 py-9 lg:gap-8 lg:px-[76px] lg:pb-[72px] lg:pt-[70px]">
+    <div class="flex flex-col gap-3 lg:gap-[18px]">
+      <div class="flex flex-col gap-3">
         <p class="text-[12px] font-semibold tracking-[2px] text-bronze">{copy.eyebrow}</p>
-        <h2 class="font-serif text-[42px] font-medium leading-[1.02] text-ink">{copy.title}</h2>
-        <p class="text-[16px] leading-[1.53] text-muted">{copy.text}</p>
+        <h2 class="font-serif text-[42px] font-medium leading-[1.02] text-ink lg:text-[52px]">{copy.title}</h2>
       </div>
-      <img
-        src="/images/nappali.webp"
-        alt="Nappali sarokkanapéval és panorámaablakkal"
-        class="h-[245px] w-full object-cover"
-        width="1440"
-        height="1080"
-        decoding="async"
-      />
-      <div class="grid h-[204px] grid-cols-2 grid-rows-1 gap-2 overflow-hidden">
-        <img
-          src="/images/zuhany.webp"
-          alt="Walk-in zuhany fa burkolattal és fekete szerelvényekkel"
-          class="h-full min-h-0 w-full object-cover object-[68%_center]"
-          width="1200"
-          height="1600"
-          decoding="async"
-        />
-        <img
-          src="/images/konyha.webp"
-          alt="Konyhapult mintás függőlámpák alatt"
-          class="h-full min-h-0 w-full object-cover object-[center_24%]"
-          width="1200"
-          height="1600"
-          decoding="async"
-        />
+      <p class="max-w-[475px] text-[16px] leading-[1.53] text-muted">{copy.text}</p>
+    </div>
+
+    <div class="flex flex-col gap-[22px] lg:hidden">
+      <figure class="flex flex-col gap-[9px]">
+        <img src={photos.window.src} alt={photos.window.alt} width={photos.window.width} height={photos.window.height} class="h-[245px] w-full object-cover" decoding="async" />
+        <figcaption class="flex flex-col gap-1">
+          <p class="text-[11px] font-semibold tracking-[2px] text-bronze">{photos.window.label}</p>
+          <p class="font-serif text-[28px] font-medium leading-[1.02] text-ink">{photos.window.title}</p>
+        </figcaption>
+      </figure>
+
+      <div class="grid grid-cols-2 gap-3">
+        {[photos.dining, photos.kitchen].map((photo) => (
+          <figure class="flex min-w-0 flex-col gap-[9px]">
+            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} class:list={['h-[182px] w-full object-cover', photo.crop]} decoding="async" />
+            <figcaption class="flex flex-col gap-1">
+              <p class="text-[11px] font-semibold tracking-[2px] text-bronze">{photo.label}</p>
+              <p class="font-serif text-[26px] font-medium leading-[1.02] text-ink">{photo.title}</p>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-      <div class="grid h-[110px] grid-cols-3 grid-rows-1 gap-1.5 overflow-hidden">
-        <img src="/images/furdoszoba.webp" alt="Világos fürdőszoba tölgy mosdószekrénnyel" class="h-full min-h-0 w-full object-cover object-[center_22%]" width="1200" height="1600" decoding="async" />
-        <img src="/images/etkezo.webp" alt="Étkező és fekete konyha a nappali mellett" class="h-full min-h-0 w-full object-cover" width="2000" height="1500" decoding="async" />
-        <img src="/images/furdoszoba-reszlet.webp" alt="Fürdőszobai pipere a mosdó mellett" class="h-full min-h-0 w-full object-cover object-[center_40%]" width="1050" height="1400" decoding="async" />
+
+      {[photos.view, photos.bath].map((photo) => (
+        <figure class="flex flex-col gap-[9px]">
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            class:list={['w-full object-cover', photo === photos.view ? 'h-[195px]' : 'h-[210px]']}
+            decoding="async"
+          />
+          <figcaption class="flex flex-col gap-1">
+            <p class="text-[11px] font-semibold tracking-[2px] text-bronze">{photo.label}</p>
+            <p class="font-serif text-[28px] font-medium leading-[1.02] text-ink">{photo.title}</p>
+          </figcaption>
+        </figure>
+      ))}
+
+      <div class="grid grid-cols-2 gap-3">
+        {[photos.shower, photos.detail].map((photo) => (
+          <figure class="flex min-w-0 flex-col gap-[9px]">
+            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} class="h-[178px] w-full object-cover" decoding="async" />
+            <figcaption class="flex flex-col gap-1">
+              <p class="text-[11px] font-semibold tracking-[2px] text-bronze">{photo.label}</p>
+              <p class="font-serif text-[26px] font-medium leading-[1.02] text-ink">{photo.title}</p>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </div>
 
-    <div class="hidden flex-col gap-2.5 lg:flex">
-      <div class="grid h-[480px] grid-cols-[45fr_19.8fr_33.6fr] grid-rows-1 gap-2.5 overflow-hidden">
-        <img
-          src="/images/nappali.webp"
-          alt="Nappali sarokkanapéval és panorámaablakkal"
-          class="h-full min-h-0 w-full object-cover"
-          width="1440"
-          height="1080"
-        />
-        <img
-          src="/images/zuhany.webp"
-          alt="Walk-in zuhany fa burkolattal és fekete szerelvényekkel"
-          class="h-full min-h-0 w-full object-cover object-[68%_center]"
-          width="1200"
-          height="1600"
-        />
-        <div class="flex h-full min-h-0 min-w-0 flex-col gap-[19px] overflow-hidden">
-          <p class="text-[12px] font-semibold tracking-[2px] text-bronze">{copy.eyebrow}</p>
-          <h2 class="font-serif text-[52px] font-medium leading-[1.02] text-ink">{copy.title}</h2>
-          <p class="text-[16px] leading-[1.53] text-muted">{copy.text}</p>
-          <div class="min-h-0 flex-1 overflow-hidden">
-            <img
-              src="/images/konyha.webp"
-              alt="Konyhapult mintás függőlámpák alatt"
-              class="h-full w-full object-cover object-[center_24%]"
-              width="1200"
-              height="1600"
-            />
+    <div class="hidden flex-col gap-8 lg:flex">
+      {
+        rows.map((row) => (
+          <div class:list={['grid gap-6', row.columns]}>
+            {row.photos.map((photo) => (
+              <figure class="flex min-w-0 flex-col gap-3">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  class:list={['w-full object-cover', photo.frame, photo.crop]}
+                  decoding="async"
+                />
+                <figcaption class="flex flex-col gap-1">
+                  <p class="text-[11px] font-semibold tracking-[2px] text-bronze">{photo.label}</p>
+                  <p class="font-serif text-[29px] font-medium leading-[1.02] text-ink">{photo.title}</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-        </div>
-      </div>
-      <div class="grid h-[250px] grid-cols-[430fr_493fr_345fr] grid-rows-1 gap-2.5 overflow-hidden">
-        <img src="/images/furdoszoba.webp" alt="Világos fürdőszoba tölgy mosdószekrénnyel" class="h-full min-h-0 w-full object-cover object-[center_22%]" width="1200" height="1600" />
-        <img src="/images/etkezo.webp" alt="Étkező és fekete konyha a nappali mellett" class="h-full min-h-0 w-full object-cover object-[42%_center]" width="2000" height="1500" />
-        <img src="/images/furdoszoba-reszlet.webp" alt="Fürdőszobai pipere a mosdó mellett" class="h-full min-h-0 w-full object-cover object-[center_40%]" width="1050" height="1400" />
-      </div>
+        ))
+      }
     </div>
   </div>
 </section>

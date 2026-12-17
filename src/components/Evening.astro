@@ -1,0 +1,77 @@
+---
+const shots = [
+  {
+    src: '/images/lepcso-ejjel.webp',
+    width: 1500,
+    height: 2000,
+    label: 'ALKONYAT UTÁN',
+    title: 'Fény a lépcsőn',
+    alt: 'Kivilágított lépcső a tetőteraszra alkonyat után',
+    frame: 'h-[350px] lg:h-[400px]',
+    crop: 'origin-center scale-[1.14] object-cover -translate-y-[7%]',
+  },
+  {
+    src: '/images/jakuzzi-ejjel.webp',
+    width: 810,
+    height: 1080,
+    label: 'A TETŐTERASZON',
+    title: 'Eger az esti ég alatt',
+    alt: 'Jakuzzi éjjel, Eger fényeivel a háttérben',
+    frame: 'h-[445px] lg:h-[480px]',
+    crop: 'object-cover',
+  },
+  {
+    src: '/images/etkezo-ejjel.webp',
+    width: 1500,
+    height: 2000,
+    label: 'ODABENT',
+    title: 'Vacsora kettesben',
+    alt: 'Kivilágított étkező függőlámpákkal',
+    frame: 'h-[287px] lg:h-[400px]',
+    crop: 'object-cover object-[center_42%]',
+  },
+];
+---
+
+<section id="este" class="bg-night text-shell">
+  <div
+    class="mx-auto flex w-full max-w-[1440px] flex-col gap-[26px] px-5 py-9 lg:gap-9 lg:px-[76px] lg:pb-[70px] lg:pt-[72px]"
+  >
+    <div class="flex flex-col gap-3 lg:gap-[18px]">
+      <div class="flex flex-col gap-3">
+        <p class="text-[12px] font-semibold tracking-[2px] text-gold">EGY ESTE A TETŐN</p>
+        <h2 class="font-serif text-[42px] font-medium leading-[1.02] text-cream lg:text-[52px]">
+          Ahogy a város fényei kigyúlnak.
+        </h2>
+      </div>
+      <p class="max-w-[422px] text-[16px] leading-[1.53] text-mist">
+        A kivilágított lépcsőn felértek a tetőre. Lent Eger fényei, fent a szabad ég – a jakuzziból még egy kicsit nézhetitek a várost.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-[26px] lg:flex-row lg:items-end lg:gap-5">
+      {
+        shots.map((shot) => (
+          <figure class="flex min-w-0 flex-col gap-[9px] lg:w-0 lg:flex-1 lg:gap-3">
+            <div class:list={['overflow-hidden', shot.frame]}>
+              <img
+                src={shot.src}
+                alt={shot.alt}
+                width={shot.width}
+                height={shot.height}
+                class:list={['h-full w-full', shot.crop]}
+                decoding="async"
+              />
+            </div>
+            <figcaption class="flex flex-col gap-1">
+              <p class="text-[11px] font-semibold tracking-[1.6px] text-gold">{shot.label}</p>
+              <p class="font-serif text-[28px] font-medium leading-[1.02] text-shell lg:text-[29px]">
+                {shot.title}
+              </p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -26,6 +26,10 @@
   --color-footer-muted: #687074;
   --color-footer-label: #857f76;
   --color-legal: #7c7974;
+  --color-night: #1c2a32;
+  --color-gold: #e4b990;
+  --color-mist: #e0ddd6;
+  --color-shell: #fcf8f2;
 }
 
 html {
